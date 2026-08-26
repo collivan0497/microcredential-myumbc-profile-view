@@ -168,6 +168,53 @@
     .badge-tag.umbc-tag { background: var(--umbc-gold-soft); color: #7a5900; }
     .badge-date { font-size: 10px; color: var(--umbc-gray-light); }
     .badge-grid-empty { grid-column: 1/-1; padding: 40px; text-align: center; color: var(--umbc-gray-dark); font-size: 13px; background: #fff; border-radius: var(--radius-lg); border: 1px dashed var(--neutral-300); }
+
+    /* DEMO ROLE TOGGLE (not part of the real UI — for walking through the concept) */
+    .demo-toggle-bar { background: #fdf6e3; border-bottom: 1px dashed #d9b354; padding: 10px 32px; display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .demo-toggle-label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #8a6d1f; }
+    .role-pill-group { display: inline-flex; background: #fff; border: 1px solid #e3cd8f; border-radius: var(--radius-pill); padding: 3px; gap: 2px; }
+    .role-pill { border: none; background: transparent; font-family: var(--font); font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: var(--radius-pill); cursor: pointer; color: #8a6d1f; transition: background 120ms, color 120ms; }
+    .role-pill.active { background: var(--umbc-black); color: var(--umbc-gold); }
+    .demo-toggle-note { font-size: 11px; color: #8a6d1f; margin-left: auto; }
+
+    /* PATHWAYS — STUDENT VIEW */
+    .pathways-section { margin-bottom: 24px; }
+    .pathway-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .pathway-card { background: #fff; border: 1px solid var(--neutral-200); border-left: 4px solid var(--umbc-teal); border-radius: var(--radius-lg); padding: 18px 20px; box-shadow: var(--shadow-sm); }
+    .pathway-card.complete { border-left-color: var(--umbc-gold); background: var(--umbc-gold-soft); }
+    .pathway-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+    .pathway-name { font-size: 14px; font-weight: 700; color: var(--umbc-black); }
+    .pathway-status-pill { flex-shrink: 0; padding: 2px 10px; border-radius: var(--radius-pill); font-size: 10px; font-weight: 700; white-space: nowrap; }
+    .pathway-status-pill.progress { background: var(--umbc-teal-soft); color: var(--umbc-teal); }
+    .pathway-status-pill.complete { background: var(--umbc-gold); color: var(--umbc-black); }
+    .pathway-meta-name { font-size: 11px; color: var(--umbc-gray-dark); margin-bottom: 12px; }
+    .pathway-progress-track { height: 6px; border-radius: 999px; background: var(--neutral-200); overflow: hidden; margin-bottom: 12px; }
+    .pathway-progress-fill { height: 100%; background: var(--umbc-teal); border-radius: 999px; }
+    .pathway-card.complete .pathway-progress-fill { background: var(--umbc-gold); }
+    .pathway-steps { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .pathway-step-row { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+    .pathway-step-dot { width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; }
+    .pathway-step-dot.earned { background: var(--umbc-teal); color: #fff; }
+    .pathway-step-dot.pending { background: var(--neutral-200); color: var(--neutral-300); border: 1px solid var(--neutral-300); }
+    .pathway-step-label.earned-text { color: var(--neutral-900); }
+    .pathway-step-label.pending-text { color: var(--umbc-gray-dark); }
+    .pathway-next-hint { font-size: 11.5px; color: var(--umbc-gray-dark); line-height: 1.5; background: var(--neutral-50); border-radius: var(--radius-sm); padding: 8px 10px; }
+    .pathway-card.complete .pathway-next-hint { background: rgba(253,181,21,0.12); color: #7a5900; }
+
+    /* PATHWAYS — OWNER VIEW */
+    .owner-pathway-bar { background: #fff; border: 1px solid var(--neutral-200); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden; margin-bottom: 24px; }
+    .owner-pathway-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1.4fr auto; align-items: center; gap: 18px; padding: 16px 22px; border-bottom: 1px solid var(--neutral-100); }
+    .owner-pathway-row:last-child { border-bottom: none; }
+    .owner-pathway-row:hover { background: var(--neutral-50); }
+    .owner-pathway-name { font-size: 13.5px; font-weight: 700; color: var(--umbc-black); }
+    .owner-pathway-meta { font-size: 11px; color: var(--umbc-gray-dark); margin-top: 2px; }
+    .owner-stat-num { font-size: 18px; font-weight: 800; color: var(--umbc-black); letter-spacing: -0.01em; }
+    .owner-stat-label { font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--umbc-gray-dark); margin-top: 2px; }
+    .owner-progress-track { height: 8px; border-radius: 999px; background: var(--neutral-200); overflow: hidden; }
+    .owner-progress-fill { height: 100%; background: var(--umbc-teal); border-radius: 999px; }
+    .owner-progress-caption { font-size: 10.5px; color: var(--umbc-gray-dark); margin-top: 5px; }
+    .owner-view-link { font-size: 12px; font-weight: 700; color: var(--umbc-teal); text-decoration: none; white-space: nowrap; }
+    .owner-view-link:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -197,12 +244,62 @@
       </div>
     </div>
 
-    <div class="page">
+    <div class="demo-toggle-bar">
+      <span class="demo-toggle-label">Concept demo</span>
+      <div class="role-pill-group">
+        <button class="role-pill active" id="pillStudent" onclick="setRole('student')">Student example</button>
+        <button class="role-pill" id="pillOwner" onclick="setRole('owner')">Badge owner example</button>
+      </div>
+      <span class="demo-toggle-note" id="demoNote">Same pathway data, shown two ways depending on who's logged in.</span>
+    </div>
+
+    <div class="page" id="studentView">
       <div class="page-header">
         <div class="page-eyebrow">My profile</div>
         <h1 class="page-title">Skills & Credentials</h1>
         <div class="page-accent-bar"></div>
         <p class="page-subtitle">Every credential you've earned at UMBC — organized by skill, ready to share. Use this page to understand what you've built and what to earn next.</p>
+      </div>
+
+      <!-- PATHWAYS -->
+      <div class="pathways-section">
+        <div class="section-header">
+          <div class="section-title">My Pathways</div>
+          <a class="section-link" href="#">How do pathways work? →</a>
+        </div>
+        <p class="section-explainer">Some of your credentials build toward a combined pathway badge. Here's where you stand.</p>
+
+        <div class="pathway-grid">
+          <div class="pathway-card">
+            <div class="pathway-card-top">
+              <div class="pathway-name">Data Fluency Pathway</div>
+              <span class="pathway-status-pill progress">2 of 3 steps</span>
+            </div>
+            <div class="pathway-meta-name">Unlocks: Data Fluency Certified</div>
+            <div class="pathway-progress-track"><div class="pathway-progress-fill" style="width:66%"></div></div>
+            <div class="pathway-steps">
+              <div class="pathway-step-row"><span class="pathway-step-dot earned">✓</span><span class="pathway-step-label earned-text">Foundations of Data Analysis</span></div>
+              <div class="pathway-step-row"><span class="pathway-step-dot earned">✓</span><span class="pathway-step-label earned-text">Data Ethics in Research</span></div>
+              <div class="pathway-step-row"><span class="pathway-step-dot pending">3</span><span class="pathway-step-label pending-text">Applied Data Storytelling</span></div>
+            </div>
+            <div class="pathway-next-hint">Earn <strong>Applied Data Storytelling</strong> to complete this pathway and unlock the Data Fluency Certified badge.</div>
+          </div>
+
+          <div class="pathway-card complete">
+            <div class="pathway-card-top">
+              <div class="pathway-name">Civic & Community Engagement Pathway</div>
+              <span class="pathway-status-pill complete">Complete</span>
+            </div>
+            <div class="pathway-meta-name">Unlocked: Community Impact Certified</div>
+            <div class="pathway-progress-track"><div class="pathway-progress-fill" style="width:100%"></div></div>
+            <div class="pathway-steps">
+              <div class="pathway-step-row"><span class="pathway-step-dot earned">✓</span><span class="pathway-step-label earned-text">Community-Engaged Learning</span></div>
+              <div class="pathway-step-row"><span class="pathway-step-dot earned">✓</span><span class="pathway-step-label earned-text">Civic Engagement Award</span></div>
+              <div class="pathway-step-row"><span class="pathway-step-dot earned">✓</span><span class="pathway-step-label earned-text">Retriever Essentials</span></div>
+            </div>
+            <div class="pathway-next-hint">🎉 You've earned the Community Impact Certified meta-badge — it's in your wallet now.</div>
+          </div>
+        </div>
       </div>
 
       <!-- ACCREDIBLE -->
@@ -378,6 +475,62 @@
         <div class="badge-grid" id="badgeGrid"></div>
       </div>
     </div>
+
+    <!-- OWNER VIEW -->
+    <div class="page" id="ownerView" style="display:none">
+      <div class="page-header">
+        <div class="page-eyebrow">Credential management</div>
+        <h1 class="page-title">Pathways You Manage</h1>
+        <div class="page-accent-bar"></div>
+        <p class="page-subtitle">Every pathway you own, with a live snapshot of learner progress. Click through for the full roster.</p>
+      </div>
+
+      <div class="owner-pathway-bar">
+        <div class="owner-pathway-row">
+          <div>
+            <div class="owner-pathway-name">Data Fluency Pathway</div>
+            <div class="owner-pathway-meta">3 steps · Division of Professional Studies</div>
+          </div>
+          <div><div class="owner-stat-num">42</div><div class="owner-stat-label">Learners</div></div>
+          <div><div class="owner-stat-num">18</div><div class="owner-stat-label">Completed</div></div>
+          <div>
+            <div class="owner-progress-track"><div class="owner-progress-fill" style="width:62%"></div></div>
+            <div class="owner-progress-caption">Avg. 2.1 of 3 steps met</div>
+          </div>
+          <a class="owner-view-link" href="#">View roster →</a>
+        </div>
+
+        <div class="owner-pathway-row">
+          <div>
+            <div class="owner-pathway-name">Civic & Community Engagement Pathway</div>
+            <div class="owner-pathway-meta">3 steps · Shriver Center</div>
+          </div>
+          <div><div class="owner-stat-num">27</div><div class="owner-stat-label">Learners</div></div>
+          <div><div class="owner-stat-num">22</div><div class="owner-stat-label">Completed</div></div>
+          <div>
+            <div class="owner-progress-track"><div class="owner-progress-fill" style="width:88%"></div></div>
+            <div class="owner-progress-caption">Avg. 2.6 of 3 steps met</div>
+          </div>
+          <a class="owner-view-link" href="#">View roster →</a>
+        </div>
+
+        <div class="owner-pathway-row">
+          <div>
+            <div class="owner-pathway-name">RCR Microcredential Series</div>
+            <div class="owner-pathway-meta">10 steps + meta · Graduate School</div>
+          </div>
+          <div><div class="owner-stat-num">63</div><div class="owner-stat-label">Learners</div></div>
+          <div><div class="owner-stat-num">15</div><div class="owner-stat-label">Completed</div></div>
+          <div>
+            <div class="owner-progress-track"><div class="owner-progress-fill" style="width:34%"></div></div>
+            <div class="owner-progress-caption">Avg. 3.4 of 10 steps met</div>
+          </div>
+          <a class="owner-view-link" href="#">View roster →</a>
+        </div>
+      </div>
+
+      <p class="section-explainer">This bar mirrors the admin dashboard we already have running in Google Sheets today — the idea is that owners see the same live progress here, inside myUMBC, instead of needing a separate tool.</p>
+    </div>
   </div>
 </div>
 
@@ -476,6 +629,25 @@
   }
 
   renderBadges(null);
+
+  function setRole(role) {
+    const isOwner = role === 'owner';
+    document.getElementById('studentView').style.display = isOwner ? 'none' : 'block';
+    document.getElementById('ownerView').style.display = isOwner ? 'block' : 'none';
+    document.getElementById('pillStudent').classList.toggle('active', !isOwner);
+    document.getElementById('pillOwner').classList.toggle('active', isOwner);
+    document.getElementById('demoNote').textContent = isOwner
+      ? "This is what a badge owner sees for pathways they manage — not their own credentials."
+      : "Same pathway data, shown two ways depending on who's logged in.";
+    document.querySelector('.sidebar-logo small').textContent = isOwner ? 'Badge Owner View' : 'Student Portal';
+    document.querySelector('.topbar-breadcrumb').innerHTML = isOwner
+      ? 'myUMBC &rsaquo; <strong>Pathways You Manage</strong>'
+      : 'myUMBC &rsaquo; <strong>Skills & Credentials</strong>';
+    document.querySelector('.avatar').textContent = isOwner ? 'MC' : 'AJ';
+    document.querySelector('.topbar-user-name').textContent = isOwner ? 'Maria Chen' : 'Alex Johnson';
+    const activeLabel = document.querySelector('.nav-item.active');
+    if (activeLabel) activeLabel.lastChild.textContent = isOwner ? 'Pathways You Manage' : 'Skills & Credentials';
+  }
 </script>
 </body>
 </html>
